@@ -44,7 +44,7 @@ Berangkat dari kebiasaan mahasiswa yang sering malas mencatat karena tampilan ed
 
 1. **Clone repository ini:**
    ```bash
-   git clone [https://github.com/USERNAME-KAMU/tapak-gema.git](https://github.com/USERNAME-KAMU/tapak-gema.git)
+   git clone https://github.com/pinkndea-lyriana/tapak-gema.git
    cd tapak-gema
    ```
 
