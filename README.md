@@ -1,60 +1,92 @@
-# 📝 TapakGema — Catatan Kuliah Minimalis & Anti-Mengekang
+# TapakGema — Ruang Catatan Perkuliahan Minimalis
 
-**TapakGema** adalah aplikasi web catatan kuliah berbasis Laravel yang dirancang khusus untuk mahasiswa dengan pendekatan **anti-mengekang** (*non-punitive*). Alih-alih membebani pengguna dengan sistem *streak* harian atau halaman kosong yang intimidatif, TapakGema berfokus pada kecepatan mencatat poin inti materi dalam waktu kurang dari 1 menit dan menyatukan pengingat tugas secara otomatis.
+**TapakGema** adalah aplikasi web catatan kuliah ringan yang dirancang khusus untuk mahasiswa agar dapat merangkum 2–3 poin inti materi perkuliahan dalam waktu di bawah satu menit—**tanpa struktur folder yang rumit dan tanpa tekanan *streak* harian**.
 
----
-
-## 🎯 Latar Belakang & Filosofi Desain (UX)
-
-Banyak aplikasi pencatat maupun *habit tracker* membuat mahasiswa merasa bersalah saat melewatkan satu hari karena indikator *streak* yang terputus. TapakGema hadir dengan tiga prinsip utama:
-
-1. **Micro-Note di Bawah 1 Menit:** Mahasiswa cukup menuliskan judul topik, 2–3 poin inti materi, dan tingkat pemahaman (`Paham`, `Lumayan`, `Perlu Review`).
-2. **Progress Santai Tanpa Hukuman:** Kemajuan kuliah dihitung berdasarkan rasio pertemuan (`X / 14 Pertemuan`), bukan konsistensi harian.
-3. **Kilas Balik Otomatis:** Kartu sorotan lembut di bagian atas Dashboard menampilkan catatan pertemuan terakhir agar mahasiswa dapat mengingat materi sebelumnya tanpa harus membuka folder lama.
+Berangkat dari kebiasaan mahasiswa yang sering malas mencatat karena tampilan editor kosong yang terasa berat serta catatan lama yang jarang dibaca ulang, TapakGema menggabungkan pencatatan ringkas (*micro-note*), pengingat materi pertemuan lalu secara otomatis, dan manajemen tugas dalam satu pintu.
 
 ---
 
-## ✨ Fitur Utama
+## Fitur Utama
 
-- **Autentikasi Split-Screen Minimalis:** Halaman login modern dengan pembagian layar 50:50 yang bersih dan bebas distraksi.
-- **Katalog Mata Kuliah:** Pengelompokan mata kuliah dengan label warna pastel lembut dan *progress bar* pertemuan.
-- **Form Catat Cepat (Alpine.js):** Nomor pertemuan terisi otomatis melanjutkan catatan sebelumnya, dilengkapi pencegahan *double-submit*.
-- **Pengingat Tugas Menyatu:** Saklar (*toggle*) tugas di dalam form catatan yang otomatis menambahkan tugas ke daftar pengingat Dashboard beserta fitur centang selesai dan *undo*.
-- **Arsip Detail Mata Kuliah:** Melihat seluruh riwayat catatan pertemuan secara berurutan per mata kuliah.
-- **Bagikan Link *Read-Only*:** Menghasilkan tautan publik dengan token acak 32 karakter (`/share/{token}`) yang dapat dibagikan ke teman kelas tanpa perlu login, lengkap dengan tombol salin cepat dan saklar matikan akses.
-
----
-
-## 🛠️ Teknologi yang Digunakan
-
-- **Backend:** PHP 8+, Laravel (Eloquent ORM, Blade, Breeze Auth)
-- **Frontend:** Tailwind CSS, Alpine.js
-- **Database:** MySQL
-- **Development Environment:** Laragon, Vite, Git
+* **App-First Split-Screen Authentication:** Alur masuk langsung menuju halaman Login/Register tanpa *landing page* panjang, dilengkapi ringkasan konsep produk di panel kiri untuk konteks portofolio.
+* **Strip Ringkasan Semester & Kilas Balik Otomatis:** Menampilkan jumlah mata kuliah aktif, total pertemuan tercatat, dan tanggungan tugas, disertai kartu **Kilas Balik** di bagian teratas dashboard yang otomatis menampilkan ringkasan catatan terakhir begitu ruang catatan dibuka.
+* **Katalog Mata Kuliah Berpenanda Binder:** Pengelompokan mata kuliah dengan 4 pilihan warna binder (*Biru Kobalt*, *Hijau Sage*, *Kuning Amber*, *Ungu Violet*) dan indikator progres pertemuan santai berbasis target semester (misalnya `04/14 pertemuan`) tanpa penalti jika terlewat.
+* **Catat Cepat (*Micro-Note*) di Bawah 1 Menit:** Form modal ringkas dengan nomor pertemuan otomatis (`pertemuan terakhir + 1`), judul topik, maksimal 3 poin inti materi, indikator tingkat pemahaman (*Paham*, *Lumayan*, *Perlu Review*), serta saklar (*toggle*) tugas menyatu.
+* **Pengingat Tugas Terintegrasi:** Tugas yang dicentang saat mencatat materi otomatis terkumpul di daftar pengingat dashboard dengan fitur centang selesai sekali klik dan riwayat *undo*.
+* **Arsip Pertemuan & Tautan Publik *Read-Only*:** Halaman detail per mata kuliah dengan tombol catat langsung di tempat, serta tautan berbagi (`/share/{token}`) yang dapat diaktifkan atau dimatikan kapan saja agar teman sekelas dapat membaca rangkuman tanpa perlu login.
 
 ---
 
-## 🗄️ Arsitektur Database
+## Desain UI/UX & Arsitektur Sistem
 
-Aplikasi menggunakan 4 tabel utama dengan relasi Eloquent:
-- `users` — Data akun mahasiswa.
-- `courses` — Katalog mata kuliah milik masing-masing user (*One-to-Many*).
-- `notes` — Catatan *micro-note* per pertemuan dengan penyimpanan poin inti berformat JSON dan `share_token` (*One-to-Many* dari `courses`).
-- `tasks` — Daftar tugas yang terhubung langsung ke catatan pertemuan asalnya (*One-to-One* dari `notes`).
+### Pendekatan Visual (*Academic Minimalist*)
+* **Palet Warna:** Latar belakang kertas abu-abu lembut (`#F3F4F6`), permukaan kartu putih bersih (`#FFFFFF`), garis batas tipis `1px solid #E4E4E7`, serta aksen utama **Biru Kobalt (`#1D4ED8`)** tanpa efek gradasi maupun bayangan berat yang mendistraksi fokus membaca.
+* **Tipografi:** Memadukan **Plus Jakarta Sans** untuk keterbacaan materi kuliah dan **JetBrains Mono** untuk metadata terstruktur seperti kode pertemuan (`P01`), rasio progres (`02/14`), dan tanggal tenggat.
 
----
-
-## 🔒 Penerapan Keamanan Aplikasi
-
-- **Pencegahan IDOR (*Insecure Direct Object Reference*):** Setiap akses ke detail mata kuliah, toggle tugas, maupun penghapusan catatan diverifikasi kepemilikannya (`user_id === auth()->id()`).
-- **Privasi Link Publik:** Tautan berbagi menggunakan string acak 32 karakter (`Str::random(32)`) dan bersifat *opt-in* (nonaktif secara bawaan). Jika dimatikan, sistem langsung mengembalikan respons `404 Not Found`.
-- **Proteksi Bawaan Laravel:** Hashing password menggunakan Bcrypt, token `@csrf` pada seluruh form, dan *auto-escaping* Blade (`{{ }}`) untuk mencegah serangan XSS.
+### Arsitektur Database & Lapisan Keamanan
+* **Relasi Database (4 Tabel Utama):** `users`, `courses`, `notes` (menyimpan daftar poin inti dalam format JSON melalui Eloquent `$casts`), dan `tasks` yang terhubung langsung dengan catatan asalnya.
+* **Proteksi Data & Privasi:**
+  * **Pencegahan IDOR:** Validasi kepemilikan `user_id` pada setiap proses tampil, simpan, ubah, dan hapus data di *Controller*.
+  * **Tautan Publik Acak:** Menggunakan token unik 32 karakter (`Str::random(32)`) untuk rute publik baca saja dan otomatis mengembalikan status `404` saat tautan dimatikan pemiliknya.
+  * **Keamanan Bawaan Laravel:** *Bcrypt password hashing*, perlindungan *CSRF* pada seluruh form, sanitasi *XSS* otomatis melalui Blade, serta *rate limiting* pada percobaan login.
 
 ---
 
-## 🚀 Cara Menjalankan di Lokal
+## Tech Stack
+
+* **Backend:** PHP 8.2+, Laravel 11/12, Laravel Breeze
+* **Frontend:** Blade Template, Tailwind CSS, Alpine.js
+* **Database & Build Tools:** MySQL (Laragon), Vite, Git
+
+---
+
+## Cara Instalasi Lokal
 
 1. **Clone repository ini:**
    ```bash
    git clone [https://github.com/USERNAME-KAMU/tapak-gema.git](https://github.com/USERNAME-KAMU/tapak-gema.git)
    cd tapak-gema
+   ```
+
+2. **Pasang dependensi PHP dan JavaScript:**
+   ```bash
+   composer install
+   npm install
+   ```
+
+3. **Salin file konfigurasi dan buat *application key*:**
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
+
+4. **Atur koneksi database MySQL di file `.env`:**
+   ```env
+   DB_CONNECTION=mysql
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_DATABASE=db_tapak_gema
+   DB_USERNAME=root
+   DB_PASSWORD=
+   ```
+
+5. **Jalankan migrasi database beserta data demo dan kompilasi aset:**
+   ```bash
+   php artisan migrate --seed
+   npm run build
+   ```
+
+6. **Jalankan server lokal:**
+   ```bash
+   php artisan serve
+   ```
+   Buka `http://127.0.0.1:8000` di browser.
+
+---
+
+## Akun Demo Pengujian
+
+Jika menjalankan perintah `--seed`, gunakan akun berikut untuk langsung melihat contoh katalog mata kuliah, catatan pertemuan, tugas aktif, dan tautan publik:
+
+* **Email:** `demo@tapakgema.test`
+* **Password:** `password123`
